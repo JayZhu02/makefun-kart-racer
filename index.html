@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coral Coast Grand Prix — Kart Racer</title>
+<link rel="stylesheet" href="css/kart.css"></head><body>
+<header>
+  <div><h1>🏁 CORAL COAST <span class="sun">GRAND PRIX</span></h1>
+  <div class="sub">Eight karts, three laps, one sunset. Grab a ? box, drift the hairpin, cross the line first.</div></div>
+  <span class="pill">🌅 3 laps · 8 racers · items &amp; drift boost</span>
+</header>
+
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="kart racing game"></canvas>
+
+  <div class="touch left" aria-label="steering">
+    <button id="btnLeft" aria-label="steer left">◀</button>
+    <button id="btnRight" aria-label="steer right">▶</button>
+  </div>
+  <div class="touch right" aria-label="pedals">
+    <button id="btnDrift" class="small" aria-label="drift">DRIFT</button>
+    <button id="btnItem" class="small" aria-label="use item">ITEM</button>
+    <button id="btnBrake" class="brake" aria-label="brake">▼</button>
+    <button id="btnGas" class="gas" aria-label="accelerate">▲</button>
+  </div>
+
+  <div class="overlay" id="titleScreen">
+    <h2>CORAL COAST<br><span class="sun">GRAND PRIX</span></h2>
+    <p>You start 8th on the grid. Race <b>3 laps</b> past the lighthouse, through the dune esses
+       and the village hairpin. Pick up <b>? boxes</b> for a Turbo Chili, Bubble Shield or Melon Peel —
+       and hold a drift to charge a boost.</p>
+    <div class="btnrow">
+      <button class="big" id="btnStart">▶ START RACE</button>
+      <button class="ghost" id="btnHow">How to play</button>
+      <button class="ghost" id="btnSound">🔊 Sound on</button>
+    </div>
+    <div class="keys">
+      <span><kbd>◀</kbd><kbd>▶</kbd> steer</span><span><kbd>▲</kbd> gas</span><span><kbd>▼</kbd> brake</span>
+      <span><kbd>Shift</kbd> drift</span><span><kbd>Space</kbd> item</span><span><kbd>P</kbd> pause</span>
+    </div>
+  </div>
+
+  <div class="overlay" id="howScreen" hidden>
+    <div class="panel">
+      <h2>How to play</h2>
+      <div class="howgrid">
+        🏎 <b>Steer</b> <kbd>◀</kbd><kbd>▶</kbd> or <kbd>A</kbd><kbd>D</kbd> · <b>Gas</b> <kbd>▲</kbd>/<kbd>W</kbd> · <b>Brake</b> <kbd>▼</kbd>/<kbd>S</kbd><br>
+        💨 <b>Drift:</b> hold <kbd>Shift</kbd> while steering at speed, release for a boost (blue sparks = bigger boost)<br>
+        🎁 <b>Items:</b> drive through a <b>?</b> box, press <kbd>Space</kbd>/<kbd>E</kbd> to use —
+        🌶 Turbo Chili boosts, 🫧 Bubble Shield protects, 🍈 Melon Peel spins rivals<br>
+        🖱 Mouse &amp; touch: hold the on-screen pedals and steering buttons<br>
+        ⏸ <kbd>P</kbd>/<kbd>Esc</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute<br>
+        🏆 Finish 3 laps. The board (top right) and minimap (left) track all 8 racers.
+      </div>
+      <div class="btnrow" style="margin-top:16px">
+        <button class="big" id="btnHowStart">▶ START RACE</button>
+        <button class="ghost" id="btnHowBack">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="pauseScreen" hidden>
+    <div class="panel">
+      <h2>⏸ Paused</h2>
+      <p>The sunset waits for no one — well, except now.</p>
+      <div class="btnrow" style="margin-top:16px">
+        <button class="big" id="btnResume">▶ Resume</button>
+        <button class="ghost" id="btnRestart">↻ Restart</button>
+        <button class="ghost" id="btnQuit">Title</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="resultsScreen" hidden>
+    <div class="panel">
+      <h2 id="resultsTitle">🏆 You win!</h2>
+      <p id="resultsSub"></p>
+      <table class="results" id="resultsTable"></table>
+      <div class="btnrow">
+        <button class="big" id="btnAgain">↻ RACE AGAIN</button>
+        <button class="ghost" id="btnResultsTitle">Title</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>Keyboard + mouse/touch · fully offline · original game, art and sounds</span>
+  <span><kbd>Shift</kbd> drift &nbsp;<kbd>Space</kbd> item &nbsp;<kbd>P</kbd> pause &nbsp;<kbd>R</kbd> restart &nbsp;<kbd>M</kbd> mute</span>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/world.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/input.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body></html>
